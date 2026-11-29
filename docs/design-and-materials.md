@@ -1,6 +1,6 @@
 # Design and materials
 
-Source of the design: the SolidWorks hull model (see `media/cad-screenshots/`). Upload native files to `cad/`.
+Source of the design: the SolidWorks hull model (screenshots in `assets/images/full/CAD_*.jpg`). Upload native files to `cad/`.
 
 | Item | Description | Status |
 |---|---|---|
@@ -9,7 +9,8 @@ Source of the design: the SolidWorks hull model (see `media/cad-screenshots/`). 
 | Hull length | — mm | To measure |
 | Fixed end | uPVC end cap | Built |
 | Access end | Grey threaded adapter + white screw-in plug | Built |
-| Thrusters | Small DC motors in PVC sleeves, sealant-packed, red 4-blade propellers | Built |
+| Thrusters | Two small DC motors in PVC sleeves, sealant-packed: thruster 1 across the hull near the fixed end cap, thruster 2 along the hull near the access cap | Built |
+| Propellers | White 5-blade, Ø 60 mm, PLA, 3D-printed on the Bambu Lab A1 mini (first version: bought red 4-blade) | Printed |
 | Motor rating | — V, — A | To record |
 | Fastening | Wire ties around the hull | Built |
 | Power and control | Tether cable from the surface | Built |

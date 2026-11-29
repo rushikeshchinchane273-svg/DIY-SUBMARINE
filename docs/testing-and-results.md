@@ -2,7 +2,7 @@
 
 ## Tank test 01 — float check
 
-Video: [`media/video/Tank_Test.mp4`](../media/video/Tank_Test.mp4)
+Video: [`assets/video/Tank_Test.mp4`](../assets/video/Tank_Test.mp4)
 
 Observed in the footage:
 - The hull, launched by hand, floats horizontally at the surface.

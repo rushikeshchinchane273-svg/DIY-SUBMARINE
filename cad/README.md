@@ -5,7 +5,7 @@ Put the SolidWorks files for the hull here:
 - `cad/native-files/` — `.SLDPRT`, `.SLDASM`, `.SLDDRW`
 - `cad/exports/` — `.STEP` and `.STL` exports and PDF drawings
 
-Add clean screenshots (isometric, front, drawing sheet) to `media/cad-screenshots/` and list them in `assets/js/gallery-data.js`.
+Add clean screenshots (isometric, front, drawing sheet) to `assets/images/full/` with an ~800 px copy in `assets/images/thumbs/`, and list them in `MEDIA` in `src/scripts/content.js`.
 
 ## Files in this folder
 

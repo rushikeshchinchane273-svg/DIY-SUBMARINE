@@ -1,12 +1,27 @@
-# DIY Submarine — Group 5
+# DIY Submarine · Group 5
 
 **Sanjivani University · Makerspace**
 
-A low-cost underwater vehicle built from a sealed uPVC pipe hull with a threaded, removable access cap, small DC-motor thrusters sealed in PVC sleeves, and a tether that carries power and control from the surface. Designed in SolidWorks, assembled in the Makerspace with laser-cut and 3D-printed (Bambu Lab A1 mini) parts, and float-tested in a water tank.
+A low-cost underwater vehicle built from a sealed uPVC pipe hull with a threaded, removable access cap, two DC-motor thrusters sealed in PVC sleeves with 3D-printed propellers, and a tether that brings power and control from the surface. Designed in SolidWorks, made in the Makerspace with laser-cut and 3D-printed (Bambu Lab A1 mini) parts, and float-tested in a water tank.
 
-**Live site:** https://virajpatare2-debug.github.io/DIYsubmarine/
+**Live site:** https://rushikeshchinchane273-svg.github.io/DIY-SUBMARINE/
 
-![Hull floating in the test tank](media/photos/Tank_Test_Floating_Trim.jpg)
+![The hull with both thrusters fitted](assets/images/full/Twin_Thrusters_Overview.jpg)
+
+## The interactive site
+
+The site is a small app with six views. Every view has its own link, so you can share exactly what you are looking at.
+
+| View | What you can do |
+|---|---|
+| **Home** | Start here: big buttons to each part of the site, build progress, your own progress and the team. |
+| **Explore** | Tap any of the 8 parts of the submarine to see what it does, its status and real photos. Drag the slider to pull it apart (exploded view), switch on the buoyancy / weight forces, then play the *find-the-part* game. |
+| **Build story** | The 8 build steps one at a time, with photos and videos. Use ← → or swipe, *Autoplay* for a slideshow, *Present* for full screen. |
+| **Dive lab** | *Float or sink?*: set the hull size, mass and ballast and watch where it settles in a tank (waterline and trim are calculated). *Drive it*: steer with thruster 1 and thruster 2 through three rings. *Quiz*: 8 questions with explanations. |
+| **Media** | All 17 photos and 3 videos with filters, search and a full-screen viewer (zoom, swipe, ← →). |
+| **About** | Overview, how it works, specs and fabrication, testing with a pre-test safety checklist, build status, team and documents. |
+
+Shortcuts: <kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd> search everything · <kbd>1</kbd>–<kbd>6</kbd> switch views · <kbd>T</kbd> light / dark theme · <kbd>?</kbd> all shortcuts. On phones the views are in a tab bar at the bottom.
 
 ## Status
 
@@ -14,11 +29,11 @@ A low-cost underwater vehicle built from a sealed uPVC pipe hull with a threaded
 |---|---|
 | SolidWorks hull model | ✅ Done |
 | Hull, fixed end cap, threaded access cap | ✅ Built |
-| Sealed DC-motor thruster pods, strapped to hull | ✅ Built |
+| Two sealed DC-motor thruster pods, strapped to the hull | ✅ Built |
 | Tether to surface power | ✅ Built |
-| Tank test 01 — floats level at the surface | ✅ Done ([video](media/video/Tank_Test.mp4)) |
-| CAD updated to twin-thruster layout | ✅ Done ([video](media/video/CAD_Hull_Turntable.mp4)) |
-| 5-blade propeller 3D-printed on Bambu Lab A1 mini | ✅ Done ([video](media/video/A1_Mini_Propeller_Print.mp4)) |
+| Tank test 01: floats level at the surface | ✅ Done ([video](assets/video/Tank_Test.mp4)) |
+| CAD updated to the twin-thruster layout | ✅ Done ([video](assets/video/CAD_Hull_Turntable.mp4)) |
+| 5-blade propeller 3D-printed on the Bambu Lab A1 mini | ✅ Done ([video](assets/video/A1_Mini_Propeller_Print.mp4)) |
 | Laser-cut cradles, fins, ballast tray (DXF from SolidWorks) | 🔄 Next |
 | Leak test, ballast and trim, submerged run | 🔄 Next |
 | Dimensions, mass, motor ratings | 📝 To record |
@@ -32,22 +47,45 @@ No performance figures (depth, speed, endurance) have been measured yet.
 3. Pranav Kathale
 4. Rushikesh Chinchane
 
-Sanjivani University
-**Project guide:** Dr. Kiran Wakchaure
+Sanjivani University · **Project guide:** Dr. Kiran Wakchaure
 
 ## Repository layout
 
 ```
-index.html                 Project website (GitHub Pages)
-assets/                    CSS, JavaScript, fonts, favicon, link-preview image
-media/photos/              Lab photographs and tank-test stills (web size)
-media/web/                 ~800 px thumbnails
-media/cad-screenshots/     SolidWorks views
-media/video/               Tank-test, CAD turntable and 3D-print videos
-docs/                      Engineering record (Markdown)
-cad/                       SolidWorks native files and exports (add yours)
-data/                      Test-log template (CSV)
+index.html                  App shell: top bar, mobile tab bar and the six views
+src/
+  styles/theme.css          Fonts, colours (dark + light theme), base layout
+  styles/components.css     Buttons, tabs, cards, forms, dialogs
+  styles/views.css          Layout of each view
+  scripts/content.js        All text: parts, build steps, photos, quiz, status  ← edit this first
+  scripts/core.js           Router, theme, quick search, photo viewer, shortcuts
+  scripts/views/            home.js, explore.js, build.js, lab.js, media.js, about.js
+  scripts/main.js           Start-up
+assets/
+  images/full/              Full-size lab photos and CAD screenshots
+  images/thumbs/            ~800 px copies used on the page
+  video/                    Tank test, CAD turntable and A1 mini print videos (+ posters)
+  fonts/ icons/ social/     Fonts (OFL), favicon, link-preview image
+docs/                       Engineering record (Markdown)
+cad/                        SolidWorks native files and exports
+data/                       Tank-test log template (CSV)
+archive/                    Earlier single-page version of the site
 ```
+
+## Editing the site
+
+- **Text, parts, build steps, quiz, status, test plan, safety list:** `src/scripts/content.js`.
+- **Add a photo:** put the full image in `assets/images/full/Name.jpg` and an ~800 px copy in `assets/images/thumbs/Name.jpg`, then add an entry with `id: "Name"` to `MEDIA` in `src/scripts/content.js`. It appears in Media, search and the viewer.
+- **Design specification and fabrication sheets:** the *About* view in `index.html` (search for `Design specification`).
+- **Test results:** replace *No measured results yet* in `index.html` (About › Testing) and fill in `data/tank-test-log-template.csv`.
+
+## Run it locally
+
+Open `index.html` in a browser (it works straight from disk; no build step, no libraries), or run `python -m http.server` in this folder and open http://localhost:8000.
+
+## Publish on GitHub Pages
+
+**Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)`.** The site works out its own GitHub address, so the document links open the rendered Markdown on GitHub with no edits.
 
 ## Documentation
 
@@ -59,30 +97,6 @@ data/                      Test-log template (CSV)
 - [Safety](docs/safety.md)
 - [References](docs/references.md)
 
-## Publish on GitHub Pages
-
-1. Create a new public repository on GitHub named `DIYsubmarine` (no README, so the push is clean).
-2. In this folder run:
-   ```bash
-   git init
-   git add .
-   git commit -m "DIY Submarine: project website and documentation"
-   git branch -M main
-   git remote add origin https://github.com/virajpatare2-debug/DIYsubmarine.git
-   git push -u origin main
-   ```
-   (Or use GitHub Desktop → *Add local repository* → *Publish*, or drag the files into *Add file → Upload files* on github.com.)
-3. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save.**
-4. After a minute the site is live at `https://virajpatare2-debug.github.io/DIYsubmarine/`. Paste that link into the repository's *About* box.
-
-The site detects its GitHub address automatically, so the documentation links point to the rendered Markdown pages on GitHub — no edits needed.
-
-## Editing the site
-
-- Dimensions: the *Design specification* table in `index.html` (section 06) and `docs/design-and-materials.md`.
-- New photos: add to `media/photos/` and `media/web/`, then add an entry to `assets/js/gallery-data.js`.
-- Test results: replace the *No measured results yet* note in section 08 and fill `data/tank-test-log-template.csv`.
-
 ## Credits
 
-Fonts: Space Grotesk, Inter, JetBrains Mono (SIL Open Font License, licences in `assets/fonts/`). All photographs and video are the team's own.
+Fonts: Space Grotesk, Inter, JetBrains Mono (SIL Open Font License, licences in `assets/fonts/`). All photographs and videos are the team's own. The commit history of the first Group 5 engineering journal is kept in this repository.
