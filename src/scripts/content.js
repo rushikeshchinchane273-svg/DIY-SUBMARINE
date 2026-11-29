@@ -264,8 +264,8 @@
 
   // ---------------------------------------------------------------------------
   // Photos and videos (Media view, lightbox, build steps).
-  // type "photo" uses assets/images/{full,thumbs}/<id>.jpg
-  // type "video" uses src + poster.
+  // type "photo" uses assets/images/{full,thumbs}/<id>.jpg unless full / thumb are given.
+  // type "video" uses src + poster. hidden: true keeps an item out of the Media grid.
   // ---------------------------------------------------------------------------
   const CATEGORIES = [
     { id: "cad", label: "CAD" },
@@ -277,6 +277,8 @@
   ];
 
   const MEDIA = [
+    { id: "poster", type: "photo", hidden: true, full: "poster/DIY_Submarine_Poster_preview.jpg", thumb: "poster/DIY_Submarine_Poster_web.jpg", original: "poster/DIY_Submarine_Poster.pdf", w: 2400, h: 1600, category: "poster", kind: "Poster", title: "Project poster, 36 × 24 in", caption: "The whole project on one page: problem, idea, how it works, a worked buoyancy example, the labelled submarine, CAD, build photos, specifications, fabrication, status, testing plan and safety. Open the PDF to print it." },
+
     { id: "Tank_Test_video", type: "video", src: "assets/video/Tank_Test.mp4", poster: "assets/video/Tank_Test_poster.jpg", w: 478, h: 850, category: "testing", kind: "Video", title: "Tank test 01 (video)", caption: "The hull is lowered into the test tank and floats level at the surface. 12 s, with sound." },
     { id: "CAD_Hull_Turntable_video", type: "video", src: "assets/video/CAD_Hull_Turntable.mp4", poster: "assets/video/CAD_Hull_Turntable_poster.jpg", w: 478, h: 850, category: "cad", kind: "Video", title: "SolidWorks turntable (video)", caption: "Screen recording of the twin-thruster assembly rotating in SolidWorks. 8 s." },
     { id: "A1_Mini_Propeller_Print_video", type: "video", src: "assets/video/A1_Mini_Propeller_Print.mp4", poster: "assets/video/A1_Mini_Propeller_Print_poster.jpg", w: 478, h: 850, category: "fabrication", kind: "Video", title: "A1 mini printing the propeller (video)", caption: "Bambu Lab A1 mini printing the propeller. 4 s." },

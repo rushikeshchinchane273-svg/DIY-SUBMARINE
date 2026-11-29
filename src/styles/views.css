@@ -454,6 +454,76 @@
   }
 }
 
+
+/* Poster (Home card and About > Poster) */
+.poster-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  margin-top: 16px;
+  padding: 16px;
+}
+
+.poster-thumb {
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+  cursor: zoom-in;
+}
+
+.poster-thumb img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s var(--ease);
+}
+
+.poster-thumb:hover img {
+  transform: scale(1.02);
+}
+
+.poster-text h2 {
+  margin-bottom: 8px;
+}
+
+.poster-text p {
+  color: var(--text-2);
+}
+
+.poster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+
+.poster-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.poster-thumb-large {
+  box-shadow: var(--shadow);
+}
+
+.poster-info h3 {
+  margin-top: 18px;
+  font-size: 1rem;
+}
+
+@media (max-width: 900px) {
+  .poster-card,
+  .poster-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* =====================================================================
    EXPLORE
    ===================================================================== */

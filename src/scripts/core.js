@@ -135,12 +135,21 @@
   const mediaById = Object.fromEntries(SUB.MEDIA.map((item) => [item.id, item]));
 
   function thumbSrc(item) {
+    if (item.thumb) {
+      return item.thumb;
+    }
     return item.type === "video" ? item.poster : "assets/images/thumbs/" + item.id + ".jpg";
   }
 
   function fullSrc(item) {
+    if (item.full) {
+      return item.full;
+    }
     return item.type === "video" ? item.src : "assets/images/full/" + item.id + ".jpg";
   }
+
+  // Everything shown in the Media view (the poster is opened from its own buttons).
+  const galleryMedia = SUB.MEDIA.filter((item) => !item.hidden);
 
   // A clickable thumbnail that opens the viewer on a list of media ids.
   function mediaThumb(id, list, extraClass) {
@@ -217,7 +226,7 @@
     },
 
     open(id, list) {
-      this.list = (list && list.length ? list : SUB.MEDIA.map((item) => item.id)).filter((x) => mediaById[x]);
+      this.list = (list && list.length ? list : galleryMedia.map((item) => item.id)).filter((x) => mediaById[x]);
       this.index = Math.max(0, this.list.indexOf(id));
       this.render();
       if (!this.dialog.open) {
@@ -266,10 +275,12 @@
       $("#lb-title").textContent = item.title;
       $("#lb-caption").textContent = item.caption;
       $("#lb-count").textContent = this.list.length > 1 ? this.index + 1 + " / " + this.list.length : "";
-      $("#lb-open").href = fullSrc(item);
+      $("#lb-open").href = item.original || fullSrc(item);
       $("#lb-prev").hidden = this.list.length < 2;
       $("#lb-next").hidden = this.list.length < 2;
-      store.addToSet("seenMedia", item.id);
+      if (!item.hidden) {
+        store.addToSet("seenMedia", item.id);
+      }
     },
 
     close() {
@@ -469,7 +480,8 @@
         ["about/specs", "Specs & fabrication", "Design specification, laser cutting, 3D printing", "about"],
         ["about/testing", "Testing & safety", "Tank test 01, next tests, safety checklist", "about"],
         ["about/status", "Build status", "Done, in progress, planned", "about"],
-        ["about/team", "Team & documents", "Team, project guide, documents, references", "about"]
+        ["about/team", "Team & documents", "Team, project guide, documents, references", "about"],
+        ["about/poster", "Project poster", "36 × 24 in poster: view it or download the PDF to print", "doc"]
       ];
       places.forEach(([path, title, sub, iconName]) => {
         items.push({ group: "Go to", title, sub, icon: iconName, run: () => go(path) });
@@ -493,7 +505,7 @@
           run: () => go("build/" + (index + 1))
         });
       });
-      SUB.MEDIA.forEach((item) => {
+      galleryMedia.forEach((item) => {
         items.push({
           group: item.kind,
           title: item.title,
@@ -770,6 +782,7 @@
     docUrl,
     repoUrl,
     mediaById,
+    galleryMedia,
     thumbSrc,
     fullSrc,
     mediaThumb,

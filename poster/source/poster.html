@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DIY Submarine · Project poster · Group 5, Sanjivani University</title>
+<!--
+  DIY Submarine project poster, 36 x 24 in landscape.
+  Source for poster/DIY_Submarine_Poster.pdf. Rebuild: see poster/README.md.
+  Photos and fonts come from ../../assets/ (the website's own files).
+-->
+<style>
+@font-face { font-family: "Space Grotesk"; src: url("../../assets/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "Inter"; src: url("../../assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; }
+
+@page { size: 36in 24in; margin: 0; }
+
+:root {
+  --navy: #0c2134;
+  --navy-2: #12304a;
+  --ink: #10263a;
+  --ink-2: #3b586e;
+  --ink-3: #5f788b;
+  --line: #d3e0ea;
+  --paper: #ffffff;
+  --bg: #eaf1f6;
+  --cyan: #0e7490;
+  --cyan-bright: #3dd6e8;
+  --cyan-soft: #def3f8;
+  --amber: #b45309;
+  --amber-soft: #fdf0de;
+  --green: #15803d;
+  --green-soft: #e0f3e7;
+  --purple: #6d28d9;
+  --purple-soft: #eee6fc;
+  /* colours used by the reused website drawing */
+  --water-top: #8fd6ea;
+  --water-bottom: #3c94b8;
+  --surface-line: #ffffff;
+  --pipe-hi: #ffffff;
+  --pipe: #f1f5f8;
+  --pipe-lo: #c3cfd8;
+  --pipe-stroke: #4b6274;
+  --grey-hi: #a3b0bb;
+  --grey-lo: #5d6a75;
+  --strap: #e0b100;
+  --cable: #b45309;
+  --svg-halo: #ffffff;
+  --text: #10263a;
+  --text-3: #5f788b;
+  --accent: #0e7490;
+  --accent-ink: #ffffff;
+  --warm: #b45309;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 36in; height: 24in; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 22px/1.4 "Inter", "Segoe UI", sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+b, strong { font-weight: 700; }
+p { margin: 0 0 10px; }
+ul, ol { margin: 0; padding-left: 1.15em; }
+li { margin-bottom: 4px; }
+li::marker { color: var(--cyan); }
+code, .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.86em; }
+
+.poster { width: 36in; height: 24in; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+
+/* ---------- Header ---------- */
+.band {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 44px;
+  padding: 24px 56px;
+  color: #fff;
+  background:
+    radial-gradient(900px 380px at 86% -40%, rgba(61, 214, 232, 0.35), transparent 70%),
+    radial-gradient(700px 360px at 0% 140%, rgba(30, 120, 190, 0.45), transparent 70%),
+    linear-gradient(180deg, #08192a, #0d2b45);
+  border-bottom: 10px solid var(--cyan-bright);
+}
+.logo {
+  width: 176px; height: 176px; border-radius: 40px;
+  display: grid; place-items: center;
+  background: linear-gradient(140deg, #3dd6e8, #1798b4);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.logo svg { width: 132px; height: 132px; fill: none; stroke: #032830; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.titles h1 { margin: 0 0 6px; font: 700 96px/1.0 "Space Grotesk", sans-serif; letter-spacing: -0.02em; }
+.titles h1 span { color: var(--cyan-bright); }
+.titles .sub { margin: 0 0 6px; font: 600 38px/1.2 "Space Grotesk", sans-serif; color: #cfe8f3; letter-spacing: 0.01em; }
+.titles .team { margin: 0 0 2px; font-size: 33px; font-weight: 600; }
+.titles .guide { margin: 0; font-size: 29px; color: #b7d3e3; }
+.titles .guide b { color: #fff; }
+.qr-card { background: #fff; color: var(--navy); border-radius: 26px; padding: 16px 16px 12px; text-align: center; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+.qr-card img { width: 190px; height: 190px; display: block; }
+.qr-card span { display: block; margin-top: 6px; font: 700 21px/1.2 "Space Grotesk", sans-serif; }
+.qr-card small { display: block; font-size: 17px; color: var(--ink-3); }
+
+/* ---------- Columns ---------- */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "c1 hero hero c4"
+    "c1 c2 c3 c4";
+  gap: 26px 34px;
+  padding: 26px 46px 18px;
+  min-height: 0;
+}
+.col { display: flex; flex-direction: column; gap: 22px; min-height: 0; }
+.c1 { grid-area: c1; }
+.c2 { grid-area: c2; }
+.c3 { grid-area: c3; }
+.c4 { grid-area: c4; }
+.hero { grid-area: hero; }
+.grow { flex: 1 1 auto; }
+
+.box { background: var(--paper); border: 2px solid var(--line); border-radius: 22px; padding: 0 24px 18px; overflow: hidden; }
+.box > h2 {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 -24px 14px; padding: 11px 24px;
+  background: var(--navy); color: #fff;
+  font: 700 34px/1.15 "Space Grotesk", sans-serif; letter-spacing: -0.005em;
+}
+.box > h2 .n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--cyan-bright); color: #032830; font-size: 26px; }
+.box.accent > h2 { background: var(--cyan); }
+.box.warn > h2 { background: var(--amber); }
+.lead { margin-bottom: 8px; font-size: 24px; font-weight: 600; color: var(--ink); }
+.muted { color: var(--ink-3); }
+.small { font-size: 20px; }
+.tiny { font-size: 17px; }
+.callout { margin-top: 10px; padding: 12px 18px; border-radius: 16px; background: var(--cyan-soft); border-left: 8px solid var(--cyan); }
+.callout .k { display: block; margin-bottom: 4px; color: var(--cyan); font: 700 19px "Space Grotesk", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.callout.amber { background: var(--amber-soft); border-left-color: var(--amber); }
+.callout.amber .k { color: var(--amber); }
+
+/* tags */
+.tag { display: inline-block; padding: 1px 12px; border-radius: 999px; font: 700 17px/1.6 "Inter", sans-serif; white-space: nowrap; vertical-align: 2px; }
+.t-ok { background: var(--green-soft); color: var(--green); }
+.t-next { background: var(--amber-soft); color: var(--amber); }
+.t-todo { background: var(--purple-soft); color: var(--purple); }
+
+/* How it works 2x2 */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mini { padding: 12px 14px; border-radius: 14px; background: #f3f7fa; border: 1px solid var(--line); font-size: 20px; line-height: 1.34; }
+.mini h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font: 700 23px "Space Grotesk", sans-serif; color: var(--cyan); }
+.mini h3 svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mini p { margin: 0; }
+
+/* formulas */
+.formula { display: flex; justify-content: space-between; gap: 10px; margin: 2px 0 10px; padding: 10px 14px; border-radius: 14px; background: var(--navy); color: #fff; font: 600 21px "JetBrains Mono", monospace; }
+.formula i { font-style: normal; color: var(--cyan-bright); }
+.calc { width: 100%; border-collapse: collapse; font-size: 20px; margin-bottom: 10px; }
+.calc td { padding: 4px 4px; border-bottom: 1px dashed var(--line); }
+.calc td:last-child { text-align: right; font: 700 20px "JetBrains Mono", monospace; white-space: nowrap; }
+.tanks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tanks figure { margin: 0; }
+.tanks svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+.tanks figcaption { margin-top: 4px; font-size: 18px; line-height: 1.3; color: var(--ink-2); }
+
+/* Hero figure */
+.hero { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); gap: 0 26px; align-items: center; }
+.hero > h2 { grid-column: 1 / -1; }
+.figure-wrap { border-radius: 18px; overflow: hidden; background: #f3f7fa; border: 1px solid var(--line); }
+.sub-svg { display: block; width: 100%; height: auto; }
+.legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 20px; line-height: 1.3; }
+.legend li { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: start; margin: 0; }
+.legend .pn { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cyan); color: #fff; font: 700 19px "Space Grotesk", sans-serif; }
+.legend b { color: var(--navy); }
+.hero-note { grid-column: 1 / -1; margin: 8px 0 0; font-size: 18px; color: var(--ink-3); }
+
+/* SVG drawing classes (from the website) */
+.water { opacity: 1; }
+.surface { fill: none; stroke: var(--surface-line); stroke-width: 2.5; }
+.part .shape { stroke: var(--pipe-stroke); stroke-width: 2; }
+.pipe { fill: url(#g-pipe); }
+.grey { fill: url(#g-grey); }
+.bracket { fill: var(--grey-lo); }
+.shaft { fill: #c9d2d9; }
+.pod-end { fill: #eef1ec; stroke: none; opacity: 0.85; }
+.blade { fill: #ffffff; }
+.cable { fill: none; stroke: var(--cable) !important; stroke-width: 4 !important; stroke-linecap: round; }
+.strap-wire { fill: none; stroke: var(--strap) !important; stroke-width: 4 !important; stroke-linecap: round; }
+.tape { fill: rgba(255, 255, 255, 0.45); stroke-dasharray: 4 3; }
+.pipe-print { stroke: #3b82c4; stroke-width: 1.5; stroke-dasharray: 26 10 6 10; opacity: 0.6; }
+.pipe-shine { stroke: #ffffff; stroke-width: 3; opacity: 0.8; }
+.cap-edge, .thread { stroke: rgba(30, 45, 58, 0.45); stroke-width: 1.5; }
+.lbl { fill: var(--text); font: 600 17px "Inter", sans-serif; paint-order: stroke; stroke: var(--svg-halo); stroke-width: 5px; stroke-linejoin: round; }
+.lbl-strong { font-weight: 700; }
+.leader { fill: none; stroke: var(--text-3); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.pin-dot { fill: var(--accent); stroke: #fff; stroke-width: 2.5; }
+.pin-num { fill: #fff; font: 700 15px "Space Grotesk", sans-serif; text-anchor: middle; }
+
+/* Photos */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ph { margin: 0; }
+.ph img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); }
+.ph figcaption { margin-top: 6px; font-size: 19px; line-height: 1.3; color: var(--ink-2); }
+.ph figcaption b { color: var(--cyan); margin-right: 4px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 14px; }
+.tiles .ph img { aspect-ratio: 5 / 6; }
+
+/* Tables */
+.spec { width: 100%; border-collapse: collapse; font-size: 20px; line-height: 1.3; }
+.spec th, .spec td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.spec th { width: 30%; color: var(--ink-3); font-weight: 600; }
+.spec tr:last-child th, .spec tr:last-child td { border-bottom: 0; }
+.plan { width: 100%; border-collapse: collapse; font-size: 18.5px; line-height: 1.3; }
+.plan thead th { padding: 6px; text-align: left; font: 700 18px "Space Grotesk", sans-serif; color: #fff; background: var(--navy-2); }
+.plan td { padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.plan td:first-child { font-weight: 700; color: var(--navy); white-space: nowrap; }
+
+/* Fabrication */
+.fab { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fab .mini ul { padding-left: 1em; font-size: 20px; }
+.chain { display: flex; align-items: center; gap: 6px; margin-top: 14px; font: 700 19px "Space Grotesk", sans-serif; }
+.chain span { flex: 1; padding: 9px 6px; border-radius: 12px; background: var(--cyan-soft); color: var(--cyan); text-align: center; line-height: 1.15; }
+.chain i { font-style: normal; color: var(--ink-3); }
+
+/* Status */
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 20px; line-height: 1.3; }
+.checks li { display: grid; grid-template-columns: 30px 1fr; gap: 8px; margin: 0; }
+.checks li::before { content: "✓"; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--green-soft); color: var(--green); font-weight: 800; font-size: 18px; }
+.checks.doing li::before { content: "◷"; background: var(--amber-soft); color: var(--amber); }
+.status-label { margin: 8px 0 4px; font: 700 20px "Space Grotesk", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+
+/* Tank test */
+.tank { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: start; }
+.tank img { width: 180px; height: 256px; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); display: block; }
+.obs { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 19.5px; line-height: 1.32; }
+.obs li { margin: 0; }
+
+/* Live site */
+.live { display: grid; grid-template-columns: 184px 1fr; gap: 20px; align-items: center; }
+.live img { width: 184px; height: 184px; display: block; border-radius: 12px; border: 2px solid var(--line); }
+.url { font: 700 21px "JetBrains Mono", monospace; color: var(--cyan); word-break: break-all; }
+.refs { margin: 12px 0 0; padding-left: 1.4em; font-size: 18px; line-height: 1.32; color: var(--ink-2); }
+.refs li { margin-bottom: 4px; }
+.safety { font-size: 19.5px; line-height: 1.32; padding-left: 1.1em; }
+.safety li { margin-bottom: 4px; }
+.safety li::marker { color: var(--amber); }
+
+/* Footer */
+.foot { display: flex; justify-content: space-between; gap: 30px; padding: 12px 56px 16px; background: var(--navy); color: #b7d3e3; font-size: 19px; }
+.foot b { color: #fff; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="g-mini-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6ea"/><stop offset="1" stop-color="#3c94b8"/></linearGradient>
+  <linearGradient id="g-mini-pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#f1f5f8"/><stop offset="1" stop-color="#c3cfd8"/></linearGradient>
+</defs></svg>
+<div class="poster">
+
+  <header class="band">
+    <div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="10" width="17" height="8" rx="4"/><path d="M8.5 10V7h4v3"/><path d="M10.5 7V4.5h2"/><path d="M19.5 14H22"/><path d="M22 11.5v5"/></svg></div>
+    <div class="titles">
+      <h1>DIY Submarine <span>— A Low-Cost PVC-Hull Underwater Vehicle</span></h1>
+      <p class="sub">Makerspace · Group 5 · Sanjivani University</p>
+      <p class="team">Autade Yashraj · Viraj Patare · Pranav Kathale · Rushikesh Chinchane</p>
+      <p class="guide">Project Guide: <b>Dr. Kiran Wakchaure</b> · Sanjivani University</p>
+    </div>
+    <div class="qr-card">
+      <img src="qr-live-site.svg" alt="QR code to the project website">
+      <span>Scan: live site</span>
+      <small>parts · build · simulator</small>
+    </div>
+  </header>
+
+  <main class="cols">
+
+    <!-- ===== Column 1 ===== -->
+    <div class="col c1">
+      <section class="box">
+        <h2>Problem</h2>
+        <p class="lead">Looking under water is hard, risky and expensive.</p>
+        <p>Tanks, wells, ponds, canals and ship hulls all need inspecting, but commercial ROVs are costly, closed systems that are hard to learn from.</p>
+        <ul>
+          <li><b>Diver:</b> safety risk, training and equipment needed.</li>
+          <li><b>Commercial ROV:</b> high cost; repairs depend on the vendor.</li>
+          <li><b>Camera on a pole:</b> cheap, but no mobility or control.</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>Our idea: a tethered pipe-hull ROV</h2>
+        <p>Build it ourselves from hardware-shop parts, and learn buoyancy, sealing and propulsion by testing it.</p>
+        <ul>
+          <li><b>Sealed uPVC hull</b> with a fixed end cap and a threaded, removable access cap.</li>
+          <li><b>Two DC-motor thrusters</b> in sealed PVC sleeves, with our own printed propellers.</li>
+          <li><b>Tether to the surface</b> for power and switching: no battery sealed inside.</li>
+        </ul>
+        <div class="callout"><span class="k">The question</span>Can students build a watertight, controllable underwater vehicle from uPVC fittings and small DC motors, and what ballast, sealing and thrust take it from floating to controlled diving?</div>
+      </section>
+
+      <section class="box">
+        <h2>How it works</h2>
+        <div class="grid2">
+          <div class="mini"><h3><svg viewBox="0 0 24 24"><path d="M2 9c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 15c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/></svg>Buoyancy</h3><p>The sealed, air-filled hull displaces a lot of water for its weight, so it floats. Ballast brings it to neutral.</p></div>
+          <div class="mini"><h3><svg viewBox="0 0 24 24"><path d="M3.5 17.5a8.5 8.5 0 1 1 17 0"/><path d="M12 17.5l4-6"/></svg>Trim</h3><p>Ballast low and centred keeps it level; weight at one end tips it.</p></div>
+          <div class="mini"><h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8C11 6 12 3 14 3s1.5 4-2 6.8M14.2 12c3.8-1 6.8 0 6.8 2s-4 1.5-6.8-2M10.1 13.2C7.6 16 4.5 17 3.6 15.3s2.6-3.6 6.5-2.1"/></svg>Propulsion</h3><p>DC motors turn the propellers; reversing polarity reverses thrust.</p></div>
+          <div class="mini"><h3><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Sealing</h3><p>Fixed cap at one end, screw-in plug at the other; every joint is sealed.</p></div>
+        </div>
+      </section>
+
+      <section class="box accent grow">
+        <h2>Buoyancy: how much ballast?</h2>
+        <div class="formula"><span>V = <i>π</i>·D²·L / 4</span><span>F = <i>ρ</i>·g·V</span><span>ballast = <i>ρ</i>·V − m</span></div>
+        <table class="calc">
+          <tr><td>Example: D = 90 mm, L = 1000 mm, fresh water</td><td>V ≈ 6.36 L</td></tr>
+          <tr><td>Buoyancy when fully under water</td><td>≈ 62.4 N</td></tr>
+          <tr><td>Dry mass 2.5 kg: hull volume under water</td><td>≈ 39 %</td></tr>
+          <tr><td>Ballast for neutral, low and centred</td><td>≈ 3.86 kg</td></tr>
+        </table>
+        <div class="tanks">
+          <figure><svg viewBox="0 14 360 150" aria-hidden="true">
+  <rect x="0" y="0" width="360" height="170" fill="#f3f7fa"/>
+  <rect x="8" y="52" width="344" height="110" fill="url(#g-mini-water)"/>
+  <path d="M8 52 H352" stroke="#ffffff" stroke-width="2.5"/>
+  <path d="M8 14 V162 H352 V14" fill="none" stroke="#5f788b" stroke-width="3"/>
+  <rect x="45.0" y="33.3" width="270" height="32" rx="4" fill="url(#g-mini-pipe)" stroke="#4b6274" stroke-width="2"/>
+  <rect x="38.0" y="30.3" width="12" height="38" rx="4" fill="#f1f5f8" stroke="#4b6274" stroke-width="1.5"/>
+  <rect x="311.0" y="29.3" width="12" height="40" rx="2" fill="#5d6a75" stroke="#4b6274" stroke-width="1.5"/>
+  
+</svg><figcaption><b>No ballast:</b> floats, top ≈ 53 mm out of the water, like tank test 01.</figcaption></figure>
+          <figure><svg viewBox="0 14 360 150" aria-hidden="true">
+  <rect x="0" y="0" width="360" height="170" fill="#f3f7fa"/>
+  <rect x="8" y="52" width="344" height="110" fill="url(#g-mini-water)"/>
+  <path d="M8 52 H352" stroke="#ffffff" stroke-width="2.5"/>
+  <path d="M8 14 V162 H352 V14" fill="none" stroke="#5f788b" stroke-width="3"/>
+  <rect x="45.0" y="96.0" width="270" height="32" rx="4" fill="url(#g-mini-pipe)" stroke="#4b6274" stroke-width="2"/>
+  <rect x="38.0" y="93.0" width="12" height="38" rx="4" fill="#f1f5f8" stroke="#4b6274" stroke-width="1.5"/>
+  <rect x="311.0" y="92.0" width="12" height="40" rx="2" fill="#5d6a75" stroke="#4b6274" stroke-width="1.5"/>
+  <rect x="158" y="115.0" width="44" height="10" rx="2" fill="#b45309" stroke="#7c4a03" stroke-width="1.2"/>
+</svg><figcaption><b>+ 3.86 kg:</b> neutral, it hovers; the thrusters only push a little.</figcaption></figure>
+        </div>
+        <p class="tiny muted" style="margin: 8px 0 0">Illustrative inputs, not measurements of our hull. Try your own in the website's Dive lab.</p>
+      </section>
+    </div>
+
+    <!-- ===== Hero figure (columns 2-3) ===== -->
+    <section class="box hero">
+      <h2>The submarine at a glance</h2>
+      <div class="figure-wrap"><svg class="sub-svg" viewBox="0 6 1000 330" role="img" aria-label="Side view of the DIY Submarine with its eight parts numbered">
+                <defs>
+                  <linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" style="stop-color: var(--water-top)"/>
+                    <stop offset="1" style="stop-color: var(--water-bottom)"/>
+                  </linearGradient>
+                  <linearGradient id="g-pipe" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" style="stop-color: var(--pipe-hi)"/>
+                    <stop offset="0.5" style="stop-color: var(--pipe)"/>
+                    <stop offset="1" style="stop-color: var(--pipe-lo)"/>
+                  </linearGradient>
+                  <linearGradient id="g-grey" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" style="stop-color: var(--grey-hi)"/>
+                    <stop offset="1" style="stop-color: var(--grey-lo)"/>
+                  </linearGradient>
+                  <marker id="m-up" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--accent)"/></marker>
+                  <marker id="m-down" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--warm)"/></marker>
+                </defs>
+
+                <g class="layer-water" aria-hidden="true">
+                  <rect class="water" x="0" y="130" width="1000" height="310" fill="url(#g-water)"/>
+                  <path class="surface" d="M-100 130 q25 -5 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>
+                  </g>
+
+                <!-- 8. Tether (drawn first, so it runs behind the hull) -->
+                <g class="part" data-part="tether">
+                  <g class="tether-group">
+                    <path class="shape cable" d="M322 228 C400 262 540 256 600 196"/>
+                    <path class="shape cable" d="M626 214 C616 206 606 200 600 196"/>
+                    <path class="shape cable" d="M600 196 C606 150 616 70 640 18"/>
+                    <g class="lbl-group"><text class="lbl" x="652" y="34">Tether to the surface</text></g>
+                    <g class="pin" transform="translate(624 61)"><circle class="pin-dot" r="14"/><text class="pin-num" y="5">8</text></g>
+                  </g>
+                </g>
+
+                <!-- 1. Hull -->
+                <g class="part" data-part="hull">
+                  <rect class="shape pipe" x="180" y="104" width="620" height="76" rx="4"/>
+                  <path class="pipe-print" d="M236 160 H770"/>
+                  <path class="pipe-shine" d="M188 114 H792"/>
+                  <g class="lbl-group"><path class="leader" d="M470 104 V74"/><text class="lbl lbl-strong" x="470" y="66" text-anchor="middle">uPVC hull: sealed, air-filled</text></g>
+                  <g class="pin" transform="translate(500 142)"><circle class="pin-dot" r="14"/><text class="pin-num" y="5">1</text></g>
+                </g>
+
+                <!-- 2. Fixed end cap -->
+                <g class="part" data-part="endcap">
+                  <g>
+                    <path class="shape pipe" d="M194 96 H158 Q140 96 140 114 V170 Q140 188 158 188 H194 Z"/>
+                    <path class="cap-edge" d="M180 97 V187"/>
+                    <g class="lbl-group"><path class="leader" d="M150 98 L132 70"/><text class="lbl" x="24" y="58">Fixed end cap (front)</text></g>
+                    <g class="pin" transform="translate(162 142)"><circle class="pin-dot" r="14"/><text class="pin-num" y="5">2</text></g>
+                  </g>
+                </g>
+
+                <!-- 3. Threaded access cap -->
+                <g class="part" data-part="access">
+                  <g>
+                    <rect class="shape grey" x="796" y="96" width="52" height="92" rx="3"/>
+                    <path class="thread" d="M806 98 V186 M816 98 V186 M826 98 V186 M836 98 V186"/>
+                    <g class="lbl-group"><path class="leader" d="M836 96 L852 74"/><text class="lbl" x="992" y="66" text-anchor="end">Threaded access cap (rear)</text></g>
+                    <g class="pin" transform="translate(822 142)"><circle class="pin-dot" r="14"/><text class="pin-num" y="5">3</text></g>
+                  </g>
+                  <g>
+                    <rect class="shape pipe" x="848" y="104" width="38" height="76" rx="6"/>
+                    <rect class="shape pipe" x="886" y="126" width="12" height="32" rx="2"/>
+                  </g>
+                </g>
+
+                <!-- 4. Thruster 1: across the hull, seen end-on -->
+                <g class="part" data-part="thruster1">
+                  <g>
+                    <circle class="shape grey" cx="290" cy="214" r="34"/>
+                    <circle class="pod-end" cx="290" cy="214" r="25"/>
+                    <g class="lbl-group"><path class="leader" d="M290 250 V286"/><text class="lbl" x="290" y="304" text-anchor="middle">Thruster 1: across the hull</text></g>
+                    <g class="pin" transform="translate(240 238)"><circle class="pin-dot" r="14"/><text class="pin-num" y="5">4</text></g>
+                  </g>
+                </g>
+
+                <!-- 5. Thruster 2: along the hull -->
+                <g class="part" data-part="thruster2">
+                  <g>
+                    <rect class="shape bracket" x="664" y="180" width="64" height="16"/>
+                    <rect class="shape grey" x="626" y="194" width="134" height="44" rx="10"/>
+                    <rect class="pod-end" x="628" y="196" width="12" height="40" rx="5"/>
+                    <rect class="pod-end" x="746" y="196" width="12" height="40" rx="5"/>
+                    <rect class="shape shaft" x="760" y="212" width="18" height="8" rx="2"/>
+                    <g class="lbl-group"><path class="leader" d="M693 240 V272"/><text class="lbl" x="693" y="290" text-anchor="middle">Thruster 2: along the hull</text></g>
+                    <g class="pin" transform="translate(696 216)"><circle class="pin-dot" r="14"/><text class="pin-num" y="5">5</text></g>
+                  </g>
+                </g>
+
+                <!-- 6. Propellers (white, 3D-printed) -->
+                <g class="part" data-part="props">
+                  <g>
+                    <g transform="translate(290 214)">
+                      <g class="spin">
+                        <ellipse class="shape blade" rx="4.5" ry="11" transform="rotate(0) translate(0 -10)"/>
+                        <ellipse class="shape blade" rx="4.5" ry="11" transform="rotate(72) translate(0 -10)"/>
+                        <ellipse class="shape blade" rx="4.5" ry="11" transform="rotate(144) translate(0 -10)"/>
+                        <ellipse class="shape blade" rx="4.5" ry="11" transform="rotate(216) translate(0 -10)"/>
+                        <ellipse class="shape blade" rx="4.5" ry="11" transform="rotate(288) translate(0 -10)"/>
+                        <circle class="shape blade" r="5"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g>
+                    <path class="shape blade" d="M781 216 C786 198 793 189 789 182 C782 186 777 200 781 216 Z"/>
+                    <path class="shape blade" d="M781 216 C786 234 793 243 789 250 C782 246 777 232 781 216 Z"/>
+                    <ellipse class="shape blade" cx="782" cy="216" rx="5" ry="8"/>
+                    <g class="lbl-group"><text class="lbl" x="806" y="236">3D-printed propellers</text></g>
+                    <g class="pin" transform="translate(816 196)"><circle class="pin-dot" r="14"/><text class="pin-num" y="5">6</text></g>
+                  </g>
+                </g>
+
+                <!-- 7. Straps, wire and tape (on top: they wrap around hull and pods) -->
+                <g class="part" data-part="straps">
+                  <g>
+                    <path class="shape strap-wire" d="M266 100 L316 248 M316 100 L266 248"/>
+                    <rect class="shape tape" x="664" y="100" width="16" height="140" rx="3"/>
+                    <rect class="shape tape" x="712" y="100" width="16" height="140" rx="3"/>
+                    <g class="lbl-group"><path class="leader" d="M316 98 V40"/><text class="lbl" x="236" y="30">Wire ties &amp; tape</text></g>
+                    <g class="pin" transform="translate(291 174)"><circle class="pin-dot" r="14"/><text class="pin-num" y="5">7</text></g>
+                  </g>
+                </g>
+
+                </svg></div>
+      <ol class="legend">
+        <li><span class="pn">1</span><span><b>Hull:</b> white uPVC pipe, sealed and air-filled</span></li>
+        <li><span class="pn">2</span><span><b>Fixed end cap:</b> closes the front end for good</span></li>
+        <li><span class="pn">3</span><span><b>Threaded access cap:</b> adapter + screw-in plug, opens for ballast</span></li>
+        <li><span class="pn">4</span><span><b>Thruster 1:</b> DC-motor pod across the hull at the front</span></li>
+        <li><span class="pn">5</span><span><b>Thruster 2:</b> DC-motor pod along the hull at the rear</span></li>
+        <li><span class="pn">6</span><span><b>Propellers:</b> own 5-blade, Ø 60 mm, white PLA</span></li>
+        <li><span class="pn">7</span><span><b>Straps and ties:</b> wire, wire ties and tape hold the pods</span></li>
+        <li><span class="pn">8</span><span><b>Tether:</b> power and switching from the surface</span></li>
+      </ol>
+      <p class="hero-note">Side view drawn from the photos and the tank footage, waterline as in tank test 01. Schematic, not to scale.</p>
+    </section>
+
+    <!-- ===== Column 2 ===== -->
+    <div class="col c2">
+      <section class="box">
+        <h2>CAD in SolidWorks</h2>
+        <div class="pair">
+          <figure class="ph"><img src="../../assets/images/full/CAD_Hull_Assembly_Screen.jpg" alt="" style="object-position: 50% 55%"><figcaption><b>A</b>First model: pipe body, end caps, motor mount</figcaption></figure>
+          <figure class="ph"><img src="../../assets/images/full/CAD_Hull_Twin_Thrusters.jpg" alt="" style="object-position: 50% 62%"><figcaption><b>B</b>Second iteration: two pods under the hull</figcaption></figure>
+        </div>
+        <p class="small" style="margin: 12px 0 0">The model is the single source of truth: custom parts are checked against the hull before anything is made. Propeller part: <code>Submarine_Propeller_60mm_5mm.SLDPRT</code>.</p>
+      </section>
+
+      <section class="box grow">
+        <h2>Build: from CAD to the tank</h2>
+        <div class="tiles">
+          <figure class="ph"><img src="../../assets/images/full/Thruster_And_Access_Cap_Fitting.jpg" alt="" style="object-position: 50% 60%"><figcaption><b>1</b>Fitting the pods and access cap</figcaption></figure>
+          <figure class="ph"><img src="../../assets/images/full/Hull_Strapping_And_Drilling.jpg" alt="" style="object-position: 50% 55%"><figcaption><b>2</b>Strapping the hull</figcaption></figure>
+          <figure class="ph"><img src="../../assets/images/full/Propeller_Bambu_Studio_Slicing.jpg" alt="" style="object-position: 50% 55%"><figcaption><b>3</b>Slicing the propeller in Bambu Studio</figcaption></figure>
+          <figure class="ph"><img src="../../assets/images/full/A1_Mini_Printing_Propeller.jpg" alt="" style="object-position: 50% 45%"><figcaption><b>4</b>Printing it on the A1 mini</figcaption></figure>
+          <figure class="ph"><img src="../../assets/images/full/Wiring_Twin_Thrusters.jpg" alt="" style="object-position: 50% 55%"><figcaption><b>5</b>Wiring both thrusters</figcaption></figure>
+          <figure class="ph"><img src="../../assets/images/full/Twin_Thrusters_Overview.jpg" alt="" style="object-position: 50% 55%"><figcaption><b>6</b>Both thrusters fitted</figcaption></figure>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== Column 3 ===== -->
+    <div class="col c3">
+      <section class="box">
+        <h2>Key specifications</h2>
+        <table class="spec">
+          <tr><th>Hull</th><td>White uPVC pipe, sealed <span class="tag t-ok">Built</span></td></tr>
+          <tr><th>Fixed end</th><td>uPVC end cap <span class="tag t-ok">Built</span></td></tr>
+          <tr><th>Access end</th><td>Threaded adapter + screw-in plug <span class="tag t-ok">Built</span></td></tr>
+          <tr><th>Thrusters</th><td>2 × DC motor in a sealed PVC sleeve <span class="tag t-ok">Built</span></td></tr>
+          <tr><th>Layout</th><td>T1 across the hull (front), T2 along it (rear)</td></tr>
+          <tr><th>Propellers</th><td>Own 5-blade, Ø 60 mm, white PLA <span class="tag t-ok">Printed</span></td></tr>
+          <tr><th>Power, control</th><td>Tether from the surface <span class="tag t-ok">Built</span></td></tr>
+          <tr><th>Flat parts</th><td>Cradles, fins, ballast tray from DXF <span class="tag t-next">Next</span></td></tr>
+          <tr><th>To measure</th><td>Hull Ø and length, dry mass, motor V / A, ballast <span class="tag t-todo">Pending</span></td></tr>
+        </table>
+      </section>
+
+      <section class="box grow">
+        <h2>Digital fabrication</h2>
+        <div class="fab">
+          <div class="mini"><h3>Laser cutting</h3>
+            <ul>
+              <li>Makerspace CO<sub>2</sub> laser (SIL Lasers)</li>
+              <li>SolidWorks sketch → DXF, 1:1 mm</li>
+              <li>Motor-pod cradles, stabiliser fins, internal ballast tray</li>
+              <li>3 mm acrylic or MDF <span class="tag t-todo">To confirm</span></li>
+            </ul>
+          </div>
+          <div class="mini"><h3>3D printing</h3>
+            <ul>
+              <li>Bambu Lab A1 mini, 0.4 mm nozzle, PEI plate</li>
+              <li>SolidWorks → STL → Bambu Studio</li>
+              <li>Hub up, supports under the blade tips</li>
+              <li>PLA now; PETG for longer use</li>
+            </ul>
+          </div>
+        </div>
+        <div class="chain"><span>Model</span><i>→</i><span>Export<br><small>DXF / STL</small></span><i>→</i><span>Prepare</span><i>→</i><span>Make and<br>test-fit</span><i>→</i><span>Iterate</span></div>
+        <div class="pair" style="margin-top: 14px">
+          <figure class="ph"><img src="../../assets/images/full/Laser_Cutter_Makerspace.jpg" alt="" style="object-position: 50% 40%"><figcaption><b>C</b>Makerspace CO<sub>2</sub> laser cutter for the flat parts</figcaption></figure>
+          <figure class="ph"><img src="../../assets/images/full/Thruster_2_Rear_Pod.jpg" alt="" style="object-position: 50% 45%"><figcaption><b>D</b>Printed propeller on thruster 2, next to the access cap</figcaption></figure>
+        </div>
+        
+      </section>
+    </div>
+
+    <!-- ===== Column 4 ===== -->
+    <div class="col c4">
+      <section class="box">
+        <h2>Status</h2>
+        <ul class="checks">
+          <li>CAD model in SolidWorks, updated to two thrusters</li>
+          <li>Hull, fixed end cap and threaded access cap</li>
+          <li>Two sealed thruster pods, wired to the surface tether</li>
+          <li>Tank test 01: floats level at the surface</li>
+          <li>5-blade propellers printed on the A1 mini</li>
+        </ul>
+        <p class="status-label">In progress</p>
+        <ul class="checks doing">
+          <li>Leak test, ballast and trim, submerged run</li>
+          <li>Laser-cut cradles, fins and ballast tray</li>
+        </ul>
+        <div class="callout amber"><span class="k">Results</span>No measured performance yet (depth, speed, endurance).</div>
+      </section>
+
+      <section class="box">
+        <h2>Tank test 01</h2>
+        <div class="tank">
+          <img src="../../assets/images/full/Tank_Test_Floating_Trim.jpg" alt="The hull floating level in the test tank">
+          <ul class="obs">
+            <li><span class="tag t-ok">Observed</span> Floats horizontally at the surface.</li>
+            <li><span class="tag t-ok">Observed</span> Top of the hull above the waterline: strongly buoyant.</li>
+            <li><span class="tag t-ok">Observed</span> Pod rides under the hull; tether to the tank edge.</li>
+            <li><span class="tag t-next">Not yet</span> Submerged running, depth control, steering, leak check after a dive.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2>Testing plan</h2>
+        <table class="plan">
+          <thead><tr><th>Test</th><th>Method</th><th>Record</th></tr></thead>
+          <tbody>
+            <tr><td>Leak</td><td>Hull fully under water for a set time; open and check</td><td>Time, water found</td></tr>
+            <tr><td>Ballast, trim</td><td>Add weight low until it just floats level</td><td>Ballast mass</td></tr>
+            <tr><td>Thrust, speed</td><td>Timed run over a marked distance</td><td>Distance, time, V</td></tr>
+            <tr><td>Dive, surface</td><td>Take the trimmed hull down and back up</td><td>Pass / fail</td></tr>
+            <tr><td>Electrical</td><td>Motor current at the supply; tether heating</td><td>V, A</td></tr>
+          </tbody>
+        </table>
+              </section>
+
+      <section class="box warn">
+        <h2>Safety</h2>
+        <ul class="safety">
+          <li>Low voltage only; supply and switches dry, away from the tank. Never mains on the tether.</li>
+          <li>Power off before touching the vehicle, propellers or wiring; fingers clear of the propellers.</li>
+          <li>Dry and inspect the seals and the threaded cap after every wet test.</li>
+        </ul>
+      </section>
+
+      <section class="box accent grow">
+        <h2>Live site, docs and references</h2>
+        <div class="live">
+          <img src="qr-live-site.svg" alt="QR code to the project website">
+          <div>
+            <p class="small" style="margin-bottom: 8px">Explore the 8 parts, follow the build, try the buoyancy simulator and drive it in a virtual tank.</p>
+            <div class="url">rushikeshchinchane273-svg.github.io/DIY-SUBMARINE</div>
+            <p class="tiny muted" style="margin: 8px 0 0">Code, CAD and documents: github.com/rushikeshchinchane273-svg/DIY-SUBMARINE</p>
+          </div>
+        </div>
+        <ol class="refs">
+          <li>Archimedes' principle: first-year fluid mechanics texts.</li>
+          <li>Christ &amp; Wernli, <i>The ROV Manual</i>, Butterworth-Heinemann.</li>
+          <li>Moore, Bohm &amp; Jensen, <i>Underwater Robotics</i>, MATE Center.</li>
+          <li>SeaPerch: open build guides for PVC student ROVs.</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span><b>DIY Submarine</b> · Group 5 · Makerspace, Sanjivani University · All photos are the team's own</span>
+    <span>Source code and documents: <b>github.com/rushikeshchinchane273-svg/DIY-SUBMARINE</b></span>
+  </footer>
+</div>
+</body>
+</html>

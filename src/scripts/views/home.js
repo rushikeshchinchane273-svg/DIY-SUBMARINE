@@ -6,7 +6,8 @@
 
   const App = window.App;
   const { $, el, store } = App;
-  const { PROJECT, STATUS, PARTS, STEPS, MEDIA, QUIZ } = window.SUB;
+  const { PROJECT, STATUS, PARTS, STEPS, QUIZ } = window.SUB;
+  const MEDIA = App.galleryMedia;
 
   const SVG_NS = "http://www.w3.org/2000/svg";
 

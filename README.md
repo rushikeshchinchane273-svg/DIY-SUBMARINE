@@ -8,6 +8,12 @@ A low-cost underwater vehicle built from a sealed uPVC pipe hull with a threaded
 
 ![The hull with both thrusters fitted](assets/images/full/Twin_Thrusters_Overview.jpg)
 
+## Project poster
+
+36 × 24 in, landscape, ready to print: [**DIY_Submarine_Poster.pdf**](poster/DIY_Submarine_Poster.pdf) · source and rebuild notes in [`poster/`](poster/README.md). It is also on the website (Home and About › Poster).
+
+[![DIY Submarine project poster](poster/DIY_Submarine_Poster_preview.jpg)](poster/DIY_Submarine_Poster.pdf)
+
 ## The interactive site
 
 The site is a small app with six views. Every view has its own link, so you can share exactly what you are looking at.
@@ -19,7 +25,7 @@ The site is a small app with six views. Every view has its own link, so you can 
 | **Build story** | The 8 build steps one at a time, with photos and videos. Use ← → or swipe, *Autoplay* for a slideshow, *Present* for full screen. |
 | **Dive lab** | *Float or sink?*: set the hull size, mass and ballast and watch where it settles in a tank (waterline and trim are calculated). *Drive it*: steer with thruster 1 and thruster 2 through three rings. *Quiz*: 8 questions with explanations. |
 | **Media** | All 17 photos and 3 videos with filters, search and a full-screen viewer (zoom, swipe, ← →). |
-| **About** | Overview, how it works, specs and fabrication, testing with a pre-test safety checklist, build status, team and documents. |
+| **About** | Overview, how it works, specs and fabrication, testing with a pre-test safety checklist, build status, team and documents, and the project poster. |
 
 Shortcuts: <kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd> search everything · <kbd>1</kbd>–<kbd>6</kbd> switch views · <kbd>T</kbd> light / dark theme · <kbd>?</kbd> all shortcuts. On phones the views are in a tab bar at the bottom.
 
@@ -66,6 +72,7 @@ assets/
   images/thumbs/            ~800 px copies used on the page
   video/                    Tank test, CAD turntable and A1 mini print videos (+ posters)
   fonts/ icons/ social/     Fonts (OFL), favicon, link-preview image
+poster/                     Project poster: PDF, previews and HTML source
 docs/                       Engineering record (Markdown)
 cad/                        SolidWorks native files and exports
 data/                       Tank-test log template (CSV)

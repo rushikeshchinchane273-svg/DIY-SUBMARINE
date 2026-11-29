@@ -6,7 +6,8 @@
 
   const App = window.App;
   const { $, $$, el, icon, store, thumbSrc, lightbox, setPath } = App;
-  const { MEDIA, CATEGORIES } = window.SUB;
+  const { CATEGORIES } = window.SUB;
+  const MEDIA = App.galleryMedia;
 
   const FILTERS = [{ id: "all", label: "All" }].concat(CATEGORIES, [{ id: "video", label: "Videos" }]);
 
